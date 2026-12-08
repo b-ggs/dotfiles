@@ -2,7 +2,10 @@ zsh-configure:
 	test -d $$HOME/.oh-my-zsh || git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git $$HOME/.oh-my-zsh
 
 linux-install:
-	./install/debian.sh
+	@. /etc/os-release && case "$$ID" in \
+	  fedora) ./install/fedora.sh ;; \
+	  *) ./install/debian.sh ;; \
+	esac
 
 linux-configure: zsh-configure git-configure gh-configure agents-configure
 	stow --restow bin claude ctags git herdr just nvim opencode ripgrep tealdeer tmux zsh

@@ -11,9 +11,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        base_image:
-          - debian:trixie
-          - ubuntu:26.04
+        target:
+          - base_image: debian:trixie
+            dockerfile: Dockerfile.linux
+          - base_image: ubuntu:26.04
+            dockerfile: Dockerfile.linux
+          - base_image: fedora:45
+            dockerfile: Dockerfile.fedora
         platform:
           - linux/amd64
           - linux/arm64
@@ -25,10 +29,10 @@ jobs:
       - name: Build
         run: |
           docker build \
-            --build-arg "BASE_IMAGE=${{ matrix.base_image }}" \
+            --build-arg "BASE_IMAGE=${{ matrix.target.base_image }}" \
             --platform "${{ matrix.platform }}" \
             --tag dotfiles \
-            --file Dockerfile.linux \
+            --file "${{ matrix.target.dockerfile }}" \
             .
       - name: Test configurations
         run: |

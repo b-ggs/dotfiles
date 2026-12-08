@@ -3,7 +3,6 @@
 set -euo pipefail
 
 required_commands=(
-  batcat
   eza
   fnm
   fzf
@@ -24,6 +23,12 @@ required_commands=(
   uv
   zsh
 )
+
+# Debian and Ubuntu install bat as `batcat`
+command -v bat >/dev/null 2>&1 || command -v batcat >/dev/null 2>&1 || {
+  echo "Missing command: bat" >&2
+  exit 1
+}
 
 for command_name in "${required_commands[@]}"; do
   command -v "$command_name" >/dev/null 2>&1 || {

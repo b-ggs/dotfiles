@@ -1,0 +1,25 @@
+ARG BASE_IMAGE=fedora:45
+
+FROM ${BASE_IMAGE}
+
+RUN dnf install -y --setopt=install_weak_deps=False ca-certificates curl make stow \
+  && dnf clean all
+
+ENV PATH="/root/.local/bin:/root/.local/share/fnm:/root/.opencode/bin:/root/go/bin:${PATH}"
+
+COPY install/fedora.sh /tmp/install-fedora.sh
+
+RUN /tmp/install-fedora.sh \
+  && rm /tmp/install-fedora.sh \
+  && dnf clean all
+
+COPY . /root/.files/
+
+WORKDIR /root/.files/
+
+RUN make linux-configure
+
+# Just to inform the Starship prompt to show that we are in a Docker container
+ENV IN_DOCKER=true
+
+CMD ["zsh", "-l"]

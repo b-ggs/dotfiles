@@ -88,6 +88,27 @@ lock: test_darwin
 thermals: test_darwin
   sudo powermetrics -s thermal
 
+throttling: test_darwin
+  #!/usr/bin/env bash
+  set -euo pipefail
+
+  therm="$(pmset -g therm)"
+  # Throttling if a speed/scheduler limit is below 100, or a warning level is recorded (non-"Note:" lines).
+  if echo "$therm" | awk -F'= *' '/CPU_(Speed|Scheduler)_Limit/ && $2+0 < 100 { bad=1 } END { exit !bad }' \
+    || echo "$therm" | grep -v '^Note:' | grep -qi 'warning level'; then
+    echo "Throttling: YES"
+  else
+    echo "Throttling: no"
+  fi
+  echo
+  echo "$therm" | sed 's/^/  /'
+  echo
+  echo "Load: $(sysctl -n vm.loadavg)"
+  echo "Top CPU:"
+  ps -Ao pcpu,comm -r | sed -n '2,6p' | awk '{ cmd=$2; for (i=3; i<=NF; i++) cmd=cmd" "$i; n=split(cmd, p, "/"); printf "  %6s%%  %s\n", $1, p[n] }'
+  echo
+  echo "For thermal pressure details: just -g thermals"
+
 keychain:
   keychain --nogui -q $HOME/.ssh/id_ed25519
 

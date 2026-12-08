@@ -1,0 +1,42 @@
+#!/bin/sh
+# Resolve pyright-langserver: project-local first, global fallback.
+#
+# 1. Walk up from $PWD looking for node_modules/.bin or a .venv/venv.
+# 2. Otherwise use whatever else is on PATH (active fnm Node, activated venv).
+# 3. Otherwise use the global install in ~/.local/share/lsp-servers (not on PATH), run with fnm's
+#    default Node so an old project-pinned Node can't break it.
+#
+# Global install: npm i -g --prefix ~/.local/share/lsp-servers pyright
+
+name=pyright-langserver
+self_dir=$(cd "$(dirname "$0")" && pwd -P)
+
+dir=$PWD
+while :; do
+  for candidate in \
+    "$dir/node_modules/.bin/$name" \
+    "$dir/.venv/bin/$name" \
+    "$dir/venv/bin/$name"; do
+    [ -x "$candidate" ] && exec "$candidate" "$@"
+  done
+  [ "$dir" = / ] && break
+  dir=$(dirname "$dir")
+done
+
+IFS=:
+for p in $PATH; do
+  [ -n "$p" ] || continue
+  [ "$(cd "$p" 2>/dev/null && pwd -P)" = "$self_dir" ] && continue
+  [ -x "$p/$name" ] && exec "$p/$name" "$@"
+done
+unset IFS
+
+global_js="$HOME/.local/share/lsp-servers/lib/node_modules/pyright/langserver.index.js"
+default_node="$HOME/.local/share/fnm/aliases/default/bin/node"
+if [ -f "$global_js" ]; then
+  [ -x "$default_node" ] || default_node=node
+  exec "$default_node" "$global_js" "$@"
+fi
+
+echo "$name: not found locally or globally (npm i -g --prefix ~/.local/share/lsp-servers pyright)" >&2
+exit 127

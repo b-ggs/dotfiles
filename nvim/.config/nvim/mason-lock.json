@@ -1,7 +1,7 @@
 {
   "bash-language-server": "5.8.1",
   "css-lsp": "4.10.0",
-  "djlint": "1.54.0",
+  "djlint": "1.54.5",
   "gopls": "v0.24.0",
   "html-lsp": "4.10.0",
   "lua-language-server": "3.19.2",
@@ -9,7 +9,7 @@
   "pyright": "1.1.414",
   "ruff": "0.17.6",
   "shellcheck": "v0.11.0",
-  "shfmt": "v3.14.1",
+  "shfmt": "v3.15.0",
   "stylua": "v2.6.0",
   "tailwindcss-language-server": "0.16.0",
   "taplo": "0.10.0",

@@ -4,11 +4,16 @@ zsh-configure:
 linux-install:
 	./install/debian.sh
 
-linux-configure: zsh-configure git-configure gh-configure
-	stow --restow bin ctags git herdr just nvim opencode ripgrep tealdeer tmux zsh
+linux-configure: zsh-configure git-configure gh-configure agents-configure
+	stow --restow bin claude ctags git herdr just nvim opencode ripgrep tealdeer tmux zsh
 
-macos-configure: zsh-configure git-configure gh-configure swiftbar-configure
-	stow --restow bin ctags git hammerspoon herdr just kitty nvim opencode ripgrep tealdeer tmux zsh
+macos-configure: zsh-configure git-configure gh-configure swiftbar-configure agents-configure
+	stow --restow bin claude ctags git hammerspoon herdr just kitty nvim opencode ripgrep tealdeer tmux zsh
+
+# Pre-create so stow links individual files instead of folding these
+# directories (which hold runtime state) into the repo.
+agents-configure:
+	mkdir -p $$HOME/.claude $$HOME/.config/opencode
 
 git-configure:
 	git/configure

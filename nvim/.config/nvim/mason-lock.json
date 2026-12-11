@@ -1,11 +1,11 @@
 {
   "bash-language-server": "5.8.1",
   "css-lsp": "4.10.0",
-  "djlint": "1.54.5",
+  "djlint": "1.54.8",
   "gopls": "v0.24.0",
   "html-lsp": "4.10.0",
   "lua-language-server": "3.19.2",
-  "prettier": "3.10.1",
+  "prettier": "3.10.2",
   "pyright": "1.1.414",
   "ruff": "0.17.6",
   "shellcheck": "v0.11.0",
@@ -15,5 +15,5 @@
   "taplo": "0.10.0",
   "typescript-language-server": "6.1.0",
   "typos-lsp": "v0.1.58",
-  "vue-language-server": "3.3.14"
+  "vue-language-server": "3.4.1"
 }

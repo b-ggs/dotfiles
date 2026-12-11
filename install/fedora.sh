@@ -63,6 +63,7 @@ packages=(
   unzip
   util-linux
   util-linux-script
+  util-linux-user
   uv
   wget2-wget
   wl-clipboard

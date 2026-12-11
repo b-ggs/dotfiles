@@ -223,6 +223,8 @@ fi
 if [ -f "$HOME/.private.zshrc" ]; then
   source "$HOME/.private.zshrc"
   echo "$(__pill_text OK 2) private zshrc"
+else
+  echo "$(__pill_text WARN 3) private zshrc not found"
 fi
 
 
@@ -246,6 +248,8 @@ if command -v keychain > /dev/null 2>&1 && [[ -d "$HOME/.keychain" ]]; then
   else
     echo "$(__pill_text WARN 3) default SSH key not loaded in keychain"
   fi
+else
+  echo "$(__pill_text WARN 3) keychain not found"
 fi
 
 

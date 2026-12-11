@@ -1,23 +1,12 @@
 zsh-configure:
 	test -d $$HOME/.oh-my-zsh || git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git $$HOME/.oh-my-zsh
 
-# Fedora doesn't ship chsh by default, so use usermod. The zsh package
-# registers itself in /etc/shells on Fedora and Debian. Skips with a warning
-# where usermod or sudo is missing, e.g. in minimal containers.
+# Fedora gets chsh from util-linux-user (install/fedora.sh).
 zsh-login-shell:
 	@zsh_path="$$(command -v zsh)"; user="$$(id -un)"; \
-	if [ "$$(getent passwd "$$user" | cut -d: -f7)" = "$$zsh_path" ]; then \
-	  :; \
-	elif ! grep -qx "$$zsh_path" /etc/shells; then \
-	  echo "$$zsh_path is not in /etc/shells, not changing the login shell" >&2; \
-	elif ! command -v usermod >/dev/null 2>&1; then \
-	  echo "usermod not found, not changing the login shell" >&2; \
-	elif [ "$$(id -u)" -eq 0 ]; then \
-	  usermod -s "$$zsh_path" "$$user"; \
-	elif command -v sudo >/dev/null 2>&1; then \
-	  sudo usermod -s "$$zsh_path" "$$user"; \
-	else \
-	  echo "sudo not found, not changing the login shell" >&2; \
+	if [ "$$(getent passwd "$$user" | cut -d: -f7)" != "$$zsh_path" ]; then \
+	  if [ "$$(id -u)" -eq 0 ]; then chsh -s "$$zsh_path" "$$user"; \
+	  else sudo chsh -s "$$zsh_path" "$$user"; fi; \
 	fi
 
 linux-install:

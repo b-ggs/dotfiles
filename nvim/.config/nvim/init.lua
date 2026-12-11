@@ -10,6 +10,15 @@ if not vim.loop.fs_stat(lazypath) then
     "--branch=stable",
     lazypath,
   })
+  -- Check out the lazy.nvim commit pinned in lazy-lock.json, so the first
+  -- launch doesn't move past the pin and rewrite the lockfile.
+  local ok, lock = pcall(function()
+    return vim.json.decode(table.concat(vim.fn.readfile(vim.fn.stdpath("config") .. "/lazy-lock.json"), "\n"))
+  end)
+  local pinned = ok and lock["lazy.nvim"] and lock["lazy.nvim"].commit
+  if pinned then
+    vim.fn.system({ "git", "-C", lazypath, "checkout", "--quiet", pinned })
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 

@@ -10,6 +10,11 @@ bindkey "^N" history-beginning-search-forward
 
 # env
 
+# Drop duplicates, keeping the first entry. ~/.local/bin is also added in
+# .zshenv, but macOS's path_helper moves it behind the system paths in login
+# shells, so prepending it again here moves it back to the front.
+typeset -U path PATH
+
 export PATH="$HOME/.bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.npm-global/bin:$PATH"
@@ -218,8 +223,6 @@ fi
 if [ -f "$HOME/.private.zshrc" ]; then
   source "$HOME/.private.zshrc"
   echo "$(__pill_text OK 2) private zshrc"
-else
-  echo "$(__pill_text WARN 3) private zshrc not found"
 fi
 
 
@@ -243,8 +246,6 @@ if command -v keychain > /dev/null 2>&1 && [[ -d "$HOME/.keychain" ]]; then
   else
     echo "$(__pill_text WARN 3) default SSH key not loaded in keychain"
   fi
-else
-  echo "$(__pill_text WARN 3) keychain not found"
 fi
 
 

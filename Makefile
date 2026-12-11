@@ -1,6 +1,25 @@
 zsh-configure:
 	test -d $$HOME/.oh-my-zsh || git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git $$HOME/.oh-my-zsh
 
+# Fedora doesn't ship chsh by default, so use usermod. The zsh package
+# registers itself in /etc/shells on Fedora and Debian. Skips with a warning
+# where usermod or sudo is missing, e.g. in minimal containers.
+zsh-login-shell:
+	@zsh_path="$$(command -v zsh)"; user="$$(id -un)"; \
+	if [ "$$(getent passwd "$$user" | cut -d: -f7)" = "$$zsh_path" ]; then \
+	  :; \
+	elif ! grep -qx "$$zsh_path" /etc/shells; then \
+	  echo "$$zsh_path is not in /etc/shells, not changing the login shell" >&2; \
+	elif ! command -v usermod >/dev/null 2>&1; then \
+	  echo "usermod not found, not changing the login shell" >&2; \
+	elif [ "$$(id -u)" -eq 0 ]; then \
+	  usermod -s "$$zsh_path" "$$user"; \
+	elif command -v sudo >/dev/null 2>&1; then \
+	  sudo usermod -s "$$zsh_path" "$$user"; \
+	else \
+	  echo "sudo not found, not changing the login shell" >&2; \
+	fi
+
 linux-install:
 	@. /etc/os-release && case "$$ID" in \
 	  fedora) ./install/fedora.sh ;; \
@@ -9,9 +28,12 @@ linux-install:
 
 linux-configure: zsh-configure git-configure gh-configure agents-configure
 	stow --restow bin claude ctags git herdr just nvim opencode ripgrep tealdeer tmux zsh
+	make nvim-restore
+	make zsh-login-shell
 
 macos-configure: zsh-configure git-configure gh-configure swiftbar-configure agents-configure
 	stow --restow bin claude ctags git hammerspoon herdr just kitty nvim opencode ripgrep tealdeer tmux zsh
+	make nvim-restore
 
 # Pre-create so stow links individual files instead of folding these
 # directories (which hold runtime state) into the repo.
@@ -48,6 +70,10 @@ brew-bundle:
 	cd homebrew && brew bundle --verbose
 
 nvim-update: nvim-lazy-update nvim-mason-update
+
+# Check out the plugin commits pinned in lazy-lock.json
+nvim-restore:
+	nvim --headless "+Lazy! restore" +qa
 
 nvim-lazy-update:
 	nvim --headless "+Lazy! update $(PLUGINS)" +qa

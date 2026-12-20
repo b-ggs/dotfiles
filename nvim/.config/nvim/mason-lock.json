@@ -1,19 +1,19 @@
 {
   "bash-language-server": "5.8.1",
   "css-lsp": "4.10.0",
-  "djlint": "1.54.8",
+  "djlint": "1.54.9",
   "gopls": "v0.25.0",
   "html-lsp": "4.10.0",
-  "lua-language-server": "3.19.2",
-  "prettier": "3.10.2",
+  "lua-language-server": "3.19.4",
+  "prettier": "3.10.3",
   "pyright": "1.1.414",
-  "ruff": "0.17.7",
+  "ruff": "0.17.8",
   "shellcheck": "v0.11.0",
   "shfmt": "v3.15.0",
-  "stylua": "v2.6.0",
+  "stylua": "v2.7.0",
   "tailwindcss-language-server": "0.16.0",
   "taplo": "0.10.0",
   "typescript-language-server": "6.1.0",
   "typos-lsp": "v0.1.59",
-  "vue-language-server": "3.4.1"
+  "vue-language-server": "3.4.3"
 }

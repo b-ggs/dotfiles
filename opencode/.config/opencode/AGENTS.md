@@ -10,6 +10,19 @@ Shared by OpenCode (`~/.config/opencode/AGENTS.md`) and Claude Code
 - When a decision is ambiguous and costly to undo, ask; otherwise pick a sensible default and say so.
 - Use American English spelling and conventions in prose, comments, and docs.
 
+## Subagents
+
+- Use subagents liberally. Delegate codebase exploration, research, and
+  independent subtasks to them rather than doing everything in the main
+  context, and launch independent subagents in parallel.
+- Keep the main context for coordination, decisions, and final edits.
+- Skip delegation for trivial lookups or edits that take only a few tool calls.
+- Match the subagent's model to the task. Use the smallest fast model (e.g.,
+  Haiku for Claude) for simple, mechanical work: file and code searches,
+  lookups, summarizing known content, running commands and reporting output.
+  Reserve the most capable model (e.g., Opus) for work that needs judgment:
+  design, debugging, code review, and writing nontrivial code.
+
 ## Scratchpad
 
 - Keep scratch files (notes, intermediate results, throwaway scripts, outputs) in

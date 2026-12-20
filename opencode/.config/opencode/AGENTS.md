@@ -1,7 +1,8 @@
 # Global agent instructions
 
-Shared by OpenCode (`~/.config/opencode/AGENTS.md`) and Claude Code
-(imported from `~/.claude/CLAUDE.md`). Managed in `~/.files`.
+Shared by OpenCode (`~/.config/opencode/AGENTS.md`), Codex (symlinked as
+`~/.codex/AGENTS.md`), and Claude Code (imported from `~/.claude/CLAUDE.md`).
+Managed in `~/.files`.
 
 ## Working style
 

@@ -94,3 +94,7 @@ cask "psviderski/tap/docker-pussh", trust: true
 
 tap "Sanyam-G/switch", trust: true
 cask "Sanyam-G/switch/switch", trust: true
+
+tap "macos-fuse-t/cask", trust: true
+cask "fuse-t"
+cask "macos-fuse-t/cask/fuse-t-sshfs", trust: true

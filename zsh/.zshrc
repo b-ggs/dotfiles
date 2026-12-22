@@ -112,6 +112,9 @@ alias sshforward='__print_and_execute ssh -L 8000:localhost:8000 -L 8143:localho
 
 alias tmpdir='__print_and_execute cd $(mktemp -d)'
 
+alias mount-ripley='__print_and_execute sshfs ripley:/ ~/mnt/ripley -o reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,volname=ripley,noappledouble'
+alias unmount-ripley='__print_and_execute umount ~/mnt/ripley'
+
 # fzf
 
 # Change default fzf command to use rg

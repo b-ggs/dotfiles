@@ -10,6 +10,10 @@ Managed in `~/.files`.
 - Match the existing conventions of the project you're in.
 - When a decision is ambiguous and costly to undo, ask; otherwise pick a sensible default and say so.
 - Use American English spelling and conventions in prose, comments, and docs.
+- When I point you to another project, file, or resource as a reference or for
+  inspiration, use it only as input. Don't name or describe it in anything you
+  produce (code, comments, commit messages, PR descriptions, docs, UI copy)
+  unless I ask you to.
 
 ## Subagents
 

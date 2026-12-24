@@ -13,7 +13,7 @@ make brew-bundle
 make macos-configure
 ```
 
-### Linux (Debian, Ubuntu, Fedora)
+### Linux (Fedora, Debian, Ubuntu)
 
 ```sh
 git clone https://github.com/b-ggs/dotfiles.git "$HOME/.files"

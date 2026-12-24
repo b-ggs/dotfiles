@@ -45,6 +45,13 @@ Managed in `~/.files`.
 - When a task needs a utility that isn't installed on the host, don't install it
   system-wide. Use `uvx`/`uv run --with` if it's available as a Python package;
   otherwise run it in a throwaway Docker container (`docker run --rm ...`).
+- Commands may run in zsh, my login shell, with my aliases loaded (`cat` is `bat`,
+  `ls` is `eza`). Claude Code is set to use bash. Write commands that work in both:
+  quote globs meant for a program (`--include='*.ts'`), and don't rely on unquoted
+  variables splitting into words; use an array, or `$(cmd)` inline. Run anything
+  longer than a few lines with `bash <<'EOF' … EOF`. Use `command cat` or
+  `command ls` when the output is parsed.
+- If a check prints nothing or skips everything, treat it as not run.
 
 ## Git
 

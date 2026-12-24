@@ -1,0 +1,6 @@
+{
+  "theme": "auto",
+  "env": {
+    "CLAUDE_CODE_SHELL": "bash"
+  }
+}

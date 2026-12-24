@@ -125,5 +125,9 @@ fi
 "$fnm_bin" install --lts
 "$fnm_bin" default lts-latest
 
+# Cloudflare CLI (`cf`). Installed outside fnm's per-version global directory so
+# it survives Node upgrades.
+"$fnm_bin" exec --using=lts-latest npm install -g --prefix "$HOME/.local" cf@latest
+
 echo
 echo "Fedora terminal dependencies installed. Run 'make linux-configure' from the dotfiles repository."

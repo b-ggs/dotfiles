@@ -3,6 +3,7 @@
 set -euo pipefail
 
 required_commands=(
+  cf
   eza
   fnm
   fzf
@@ -38,6 +39,7 @@ for command_name in "${required_commands[@]}"; do
 done
 
 fnm exec --using=lts-latest node --version
+fnm exec --using=lts-latest cf --version
 go version
 tree-sitter --version
 

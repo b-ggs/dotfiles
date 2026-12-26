@@ -8,6 +8,18 @@ Managed in `~/.files`.
 
 - Prefer small, focused changes. Don't refactor or reformat unrelated code.
 - Match the existing conventions of the project you're in.
+- Write code for human readers. Use the standards, idioms, and patterns an
+  experienced developer in that language would use: descriptive names, focused
+  functions, and straightforward control flow over clever or dense code.
+- Keep comments sparse. Comment on why, when the code can't make it clear, and
+  don't restate what the code does.
+- Avoid anything that looks like generic AI output:
+  - Code: no speculative abstractions, needless wrappers or helpers, defensive
+    checks for cases that can't happen, or leftover narration of the change.
+  - UI: follow the project's design system. Without one, make deliberate choices
+    that fit the product instead of stock defaults such as purple gradients,
+    glowing or glassy cards, emoji as icons, a card around everything, and
+    vague marketing copy.
 - When a decision is ambiguous and costly to undo, ask; otherwise pick a sensible default and say so.
 - Use American English spelling and conventions in prose, comments, and docs.
 - When I point you to another project, file, or resource as a reference or for

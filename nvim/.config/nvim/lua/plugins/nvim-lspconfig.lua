@@ -1,6 +1,6 @@
 return {
   "neovim/nvim-lspconfig",
-  tag = "v2.12.0",
+  tag = "v2.14.0",
   dependencies = {
     "folke/lazydev.nvim",
     "hrsh7th/nvim-cmp",

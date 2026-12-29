@@ -1,7 +1,7 @@
 {
   "bash-language-server": "5.8.1",
   "css-lsp": "4.10.0",
-  "djlint": "1.54.16",
+  "djlint": "1.54.22",
   "gopls": "v0.25.0",
   "html-lsp": "4.10.0",
   "lua-language-server": "3.19.4",
@@ -15,5 +15,5 @@
   "taplo": "0.10.0",
   "typescript-language-server": "6.1.0",
   "typos-lsp": "v0.1.59",
-  "vue-language-server": "3.4.4"
+  "vue-language-server": "3.4.5"
 }
